@@ -1,0 +1,403 @@
+#envelope {
+    position: relative;
+    width: 378px;      
+    height: 243px;     
+    border-bottom-left-radius: 8.1px;  
+    border-bottom-right-radius: 8.1px; 
+    margin: 202.5px auto 0 auto;  
+    background-color: #c9184a;
+    box-shadow: 0 5.4px 27px rgba(0, 0, 0, 0.2);  
+}
+
+
+.front {
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 3;
+}
+
+.flap {
+    border-left: 189px solid transparent;      
+    border-right: 189px solid transparent;     
+    border-bottom: 110.7px solid transparent;    
+    border-top: 132.3px solid #ff758f;          
+    transform-origin: top;
+}
+
+.pocket {
+    border-left: 189px solid #ff8fa3;   
+    border-right: 189px solid #ff8fa3;  
+    border-bottom: 121.5px solid #ff8fa3; 
+    border-top: 121.5px solid #ff8fa3;    
+    transform-origin: top;
+    border-bottom-left-radius: 8.1px;    
+    border-bottom-right-radius: 8.1px;  
+}
+
+
+.letter {
+    position: relative;
+    background-color: white;
+    width: 90%;
+    height: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 8.1px;  
+    box-shadow: 0 2.7px 35.1px rgba(0, 0, 0, .12);  
+    cursor: pointer;
+}
+.letter:hover {
+    box-shadow: 0 5.4px 40.5px rgba(0, 0, 0, .2);  
+}
+
+.letter::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-image: linear-gradient(
+        180deg,
+        rgba(255,255,255,0.00) 25%,
+        rgba(215,227,239,0.70) 55%,
+        rgba(215,227,239,1.00) 100%
+    );
+}
+
+
+.words {
+    position: absolute;
+    left: 10%;
+    width: 80%;
+    height: 14%;
+    background-color: #eeeff0;
+}
+
+.words.line1 { top:15%; width: 20%; height: 7%;}
+.words.line2 { top: 30%; }
+.words.line3 { top: 50%; }
+.words.line4 { top: 70%; }
+
+.open .flap {
+    transform: rotateX(180deg);
+    transition: transform 0.2s ease, z-index 0.2s;
+    z-index: 1;
+}
+
+#valentine-letter {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 54px;  
+    border: 4.05px solid #000;  
+    width: 675px;  
+    max-width: 90%;
+    z-index: 1000;
+    box-shadow: 0 13.5px 54px rgba(0,0,0,0.3); 
+}
+
+#overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+}
+
+.valentine-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 27px;  
+}
+
+.dear-love {
+    font-style: italianno;
+    font-size: 27px;  
+}
+
+.valentine-message {
+    font-style: italic;
+    font-size: 21.6px;  
+    line-height: 1.8;
+    margin-bottom: 40.5px;  
+}
+
+.valentine-question {
+    color: #8b0000;
+    font-size: 37.8px;  
+    text-align: center;
+    margin: 40.5px 0;  
+    letter-spacing: 2.7px;  
+}
+
+.valentine-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 81px;  
+    margin: 54px 0; 
+    position: relative;
+    min-height: 81px;  
+}
+
+.valentine-btn {
+    width: 243px;  
+    height: 81px;  
+    background-color: #ffc9c9;
+    border: 2.7px solid #333;  
+    border-radius: 5.4px;  
+    font-family: 'Italianno', cursive;
+    font-size: 64.8px;  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;        
+    line-height: 1;     
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+
+.valentine-btn:hover {
+    background-color: #ff8fa3;
+}
+
+.valentine-footer {
+    text-align: right;
+    margin-top: 54px;  
+    font-style: italic;
+}
+
+.always {
+    margin: 0;
+    font-size: 21.6px;  
+}
+
+.signature {
+    margin: 6.75px 0 0 0;  
+    font-weight: bold;
+    font-size: 24.3px;  
+    font-family: 'Italianno', cursive;
+}
+
+#close-letter {
+    position: absolute;
+    top: 13.5px;  
+    right: 13.5px;  
+    background: #c9184a;
+    color: white;
+    border: none;
+    padding: 10.8px 21.6px;  
+    cursor: pointer;
+    border-radius: 5.4px;  
+    font-size: 24.3px;  
+}
+
+#close-letter:hover {
+    background: #a8134a;
+}
+
+.close .flap {
+    transform: rotateX(0deg);
+    transition: transform 0.4s ease, z-index 1s;
+    z-index: 5;
+}
+
+.close .letter {
+    transform: translateY(0px);
+    transition: transform 0.4s  ease, z-index 1s;
+    z-index: 1;
+}
+
+.open .letter {
+    transform: translateY(-81px);  
+    transition: transform 0.2s  0.1s ease, z-index 0.1s;
+    z-index: 2;
+}
+
+.hearts {
+    position: absolute;
+    top: 121.5px;  
+    left: 0;
+    right: 0;
+    z-index: 2;
+}
+
+.heart {
+    position: absolute;
+    bottom: 0;
+    right: 10%;
+}
+
+.heart::before, .heart::after {
+    position: absolute;
+    content: '';
+    left: 67.5px;  
+    top: 0;
+    width: 67.5px;  
+    height: 108px;  
+    background: #d00000;
+    border-radius: 67.5px 67.5px 0 0;  
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.heart::before {
+    left: 67.5px; 
+    top: 0;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.heart::after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+.close .heart {
+    opacity: 0;
+    animation: none;
+}
+
+
+.a1 {
+    left: 20%;
+    transform: scale(0.6);
+    opacity: 1;
+    animation: slideUp 5s linear 1, sideSway 2s ease-in-out alternate;
+    animation-fill-mode: forwards;
+    animation-delay: 0.7s;
+}
+
+.a2 {
+    left: 10%;
+    transform: scale(1);
+    opacity: 1;
+    animation: slideUp 5s linear 1, sideWays 2s ease-in-out 4 alternate;
+    animation-fill-mode: forwards;
+    animation-delay: 0.7s;
+}
+.a3 {
+    left: 10%;
+    transform: scale(0.8);
+    opacity: 1;
+    animation: slideUp 7s linear 1, sideWays 2s ease-in-out 6 alternate;
+    animation-fill-mode: forwards;
+    animation-delay: 0.7s;
+}
+
+@keyframes slideUp {
+    0% { top: 0; }
+    100% { top: -810px; }  
+}
+
+@keyframes sideWays {
+    0% { margin-left: 0px; }
+    100% { margin-left: 67.5px; }  
+}
+
+
+body {
+    background-color: #a8e2ff;
+}
+
+
+.envelope-wrapper {
+    height: 513px;  
+}
+
+.reset {
+    text-align: center;
+    z-index: 10;
+}
+
+.reset button {
+    font-weight: 800;
+    font-style: normal;
+    transition: all 0.1s linear;
+    -webkit-appearance: none;
+    background-color: transparent;
+    border: 2.7px solid #c9184a;  
+    border-radius: 5.4px;  
+    color: #c9184a;
+    display: inline-block;
+    font-size: 18.9px;  
+    text-transform: uppercase;
+    margin: 6.75px;  
+    padding: 13.5px;  
+    line-height: 1em;
+    text-decoration: none;
+    min-width: 162px;  
+    outline: none;
+}
+
+.reset button:hover {
+    background-color: #c9184a;
+    color: #fff;
+}
+
+.center-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    width: 40.5px;  
+    height: 27px;  
+}
+
+.center-heart::before,
+.center-heart::after {
+    position: absolute;
+    content: '';
+    width: 20.25px;   
+    height: 32.4px;  
+    background: #c9184a;
+    border-radius: 20.25px 20.25px 0 0;  
+}
+
+.center-heart::before {
+    left: 20.25px; 
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.center-heart::after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+.open .center-heart {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.close .center-heart {
+    opacity: 1;
+    transition: opacity 0.3s 0.4s; 
+}
+.falling-heart {
+    position: fixed;
+    top: -50px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+@keyframes fall {
+    to {
+        top: 100vh;
+        transform: translateX(var(--drift, 0));
+    }
+}
